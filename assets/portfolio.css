@@ -1272,3 +1272,6 @@ main{position:relative;z-index:1}
 .ask input{font-size:16px;min-width:0}.ask button,.chip,.panel-top .x{min-height:44px}.panel .log{min-height:0;overflow-y:auto;overscroll-behavior:contain}.ticker-track{color:var(--ink-muted)}
 @media(max-width:560px){.panel.open{max-height:calc(100dvh - 16px)}.ask{padding-bottom:max(12px,env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker-track{animation:none;flex-wrap:wrap;width:auto;white-space:normal;gap:16px}.ticker-track span:nth-child(n+12){display:none}.dot,.ai-badge svg,.ai-badge::after{animation:none!important}}
+
+.ticker-track{gap:0;animation-duration:45s}.ticker-group{display:flex;align-items:center;gap:48px;padding-right:48px;flex:none}.ticker-company{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}.ticker-company img{width:36px;height:36px;object-fit:contain}.ticker:focus-within .ticker-track{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.ticker-track{display:block}.ticker-group{flex-wrap:wrap;justify-content:center;gap:18px;padding:0 16px}.ticker-group[aria-hidden=true]{display:none}.ticker-track .ticker-company{display:inline-flex}}
