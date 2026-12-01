@@ -228,7 +228,18 @@ if (!reduced){
   }), { threshold:.6 });
   document.querySelectorAll(".stat b").forEach(b => cio.observe(b));
 }
-$("#ticker").innerHTML = [...PROFILE.companies, ...PROFILE.companies, ...PROFILE.companies].map(c => `<span>${c}</span>`).join("<span>&#9670;</span>");
+const ticker = $("#ticker");
+const logoFiles = {"In Time Tec":"in-time-tec","UNIUS":"unius","NMSDC":"nmsdc","Idaho CTE":"idaho-cte","IdahoSTARS RISE":"idahostars","IDLA":"idla"};
+ticker.replaceChildren();
+for(let copy=0;copy<2;copy++){
+ const group=document.createElement("div");group.className="ticker-group";if(copy)group.setAttribute("aria-hidden","true");
+ for(const name of PROFILE.companies){
+  const item=document.createElement("span");item.className="ticker-company";
+  const img=document.createElement("img");img.alt="";img.width=36;img.height=36;img.decoding="async";img.src="assets/logos/"+logoFiles[name]+".svg";
+  img.addEventListener("error",()=>img.remove(),{once:true});
+  item.append(img,document.createTextNode(name));group.append(item);
+ }ticker.append(group);
+}
 
 function tick(){ $("#clock").textContent = new Date().toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit"}); }
 tick(); setInterval(tick, 30000);
